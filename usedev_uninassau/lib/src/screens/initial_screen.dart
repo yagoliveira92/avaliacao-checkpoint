@@ -3,6 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:usedev_uninassau/src/widgets/hero_section_widget.dart';
 import 'package:usedev_uninassau/src/widgets/product_card_widget.dart';
 import 'package:usedev_uninassau/src/widgets/subscription_section_widget.dart';
+import 'package:usedev_uninassau/src/service/product_service.dart';
+import 'package:usedev_uninassau/src/models/product_model.dart';
 
 class InitialScreen extends StatefulWidget {
   const InitialScreen({super.key});
@@ -12,6 +14,16 @@ class InitialScreen extends StatefulWidget {
 }
 
 class _InitialScreenState extends State<InitialScreen> {
+
+  final ProductService _productService = ProductService();
+  late Future<List<ProductModel>> _productsFuture;
+  
+  @override
+  void initState() {
+    super.initState();
+    _productsFuture = _productService.getAllProducts();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -41,14 +53,46 @@ class _InitialScreenState extends State<InitialScreen> {
                 fontFamily: GoogleFonts.orbitron().fontFamily,
               ),
             ),
-            ListView.builder(
-              shrinkWrap: true,
-              itemCount: 5,
-              itemBuilder: (context, index) => ProductCardWidget(
-                nome: 'Produto 0$index',
-                url: 'https://placehold.co/600x600.png',
-                preco: '10$index,00',
-              ),
+            FutureBuilder<List<ProductModel>>(
+              future: _productsFuture,
+              builder: (context, snapshot) {
+
+                if (snapshot.connectionState == ConnectionState.waiting) {
+
+                  return Center(child: CircularProgressIndicator());
+
+                } else if (snapshot.hasError) {
+
+                  return Center(
+                    child: Text(
+                      'Erro ao carregar produtos' , 
+                      style: TextStyle(color: Colors.red),
+                    ),
+                  );
+
+                } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
+
+                  return Center(child: Text('Nenhum produto encontrado'));
+
+                } else {
+
+                  final List<ProductModel> products = snapshot.data!;
+
+                  return ListView.builder(
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemCount: 5,
+                    itemBuilder: (context, index) {
+                      final product = products[index];
+                      return ProductCardWidget(
+                        nome: product.title,
+                        url: product.image,
+                        preco: 'R\$ ${product.price.toStringAsFixed(2)}',
+                      );
+                    },
+                  );
+                }
+              },
             ),
             SubscriptionSectionWidget(),
           ],
