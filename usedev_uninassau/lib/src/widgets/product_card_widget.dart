@@ -6,45 +6,55 @@ class ProductCardWidget extends StatelessWidget {
     required this.nome,
     required this.url,
     required this.preco,
+    this.onTap,
     super.key,
   });
 
   final String nome;
   final String url;
   final String preco;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      margin: .all(20),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
-      elevation: 5,
-      child: Column(
-        crossAxisAlignment: .stretch,
-        children: [
-          Image.network(url, height: 200, width: double.infinity, fit: .cover),
-          Padding(
-            padding: .symmetric(horizontal: 15, vertical: 10),
-            child: Text(
-              nome,
-              style: TextStyle(
-                fontSize: 25,
-                fontWeight: .bold,
-                fontFamily: GoogleFonts.orbitron().fontFamily,
+    return InkWell(
+      onTap: onTap,
+      child: Card(
+        margin: const EdgeInsets.all(20),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
+        elevation: 5,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Image.network(
+              url,
+              height: 200,
+              width: double.infinity,
+              fit: BoxFit.cover,
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+              child: Text(
+                nome,
+                style: TextStyle(
+                  fontSize: 25,
+                  fontWeight: FontWeight.bold,
+                  fontFamily: GoogleFonts.orbitron().fontFamily,
+                ),
               ),
             ),
-          ),
-          Padding(
-            padding: .symmetric(horizontal: 15, vertical: 10),
-            child: Text(
-              preco,
-              style: TextStyle(
-                fontSize: 31,
-                fontFamily: GoogleFonts.poppins().fontFamily,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+              child: Text(
+                preco,
+                style: TextStyle(
+                  fontSize: 31,
+                  fontFamily: GoogleFonts.poppins().fontFamily,
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
