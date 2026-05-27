@@ -5,7 +5,7 @@ import 'package:usedev_uninassau/src/models/product_model.dart';
 
 class ProductService {
 
-  final String _baseUrl = 'https://api.example.com/products';
+  final String _baseUrl = 'https://fakestoreapi.com/products';
 
   Future<List<ProductModel>> getAllProducts() async {
     try{
