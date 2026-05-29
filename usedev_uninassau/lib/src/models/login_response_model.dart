@@ -1,5 +1,3 @@
-import 'package:usedev_uninassau/src/models/user_model.dart';
-
 class LoginResponseModel {
   const LoginResponseModel({
     required this.id,
@@ -13,22 +11,15 @@ class LoginResponseModel {
   final String email;
   final String accessToken;
 
-  factory LoginResponseModel.fromJson(Map<String, dynamic> json) {
+  factory LoginResponseModel.fromJson(
+    Map<String, dynamic> json, {
+    String? username,
+  }) {
     return LoginResponseModel(
       id: _asInt(json['id']),
-      username: (json['username'] ?? json['name'] ?? '').toString(),
+      username: (json['username'] ?? json['name'] ?? username ?? '').toString(),
       email: (json['email'] ?? '').toString(),
       accessToken: (json['accessToken'] ?? json['token'] ?? '').toString(),
-    );
-  }
-
-  factory LoginResponseModel.fromUser(UserModel user) {
-    return LoginResponseModel(
-      id: user.id,
-      username: user.username,
-      email: user.email,
-      accessToken:
-          'fake-store-token-${user.id}-${DateTime.now().millisecondsSinceEpoch}',
     );
   }
 

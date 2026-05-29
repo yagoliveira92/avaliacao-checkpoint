@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:usedev_uninassau/src/models/login_response_model.dart';
 import 'package:usedev_uninassau/src/models/product_model.dart';
-import 'package:usedev_uninassau/src/models/user_model.dart';
 
 class ApiService {
   ApiService({http.Client? client, String? baseUrl})
@@ -13,6 +12,10 @@ class ApiService {
   final http.Client _client;
   final Uri _baseUrl;
   static const _jsonHeaders = {'Accept': 'application/json'};
+  static const _postJsonHeaders = {
+    'Accept': 'application/json',
+    'Content-Type': 'application/json',
+  };
 
   Future<List<ProductModel>> getProdutos() async {
     final response = await _client.get(
@@ -35,26 +38,20 @@ class ApiService {
     required String username,
     required String password,
   }) async {
-    final response = await _client.get(_uri('/users'), headers: _jsonHeaders);
+    final response = await _client.post(
+      _uri('/auth/login'),
+      headers: _postJsonHeaders,
+      body: jsonEncode({'username': username, 'password': password}),
+    );
 
-    if (response.statusCode != 200) {
+    if (response.statusCode < 200 || response.statusCode >= 300) {
       throw Exception('Login invalido: ${response.statusCode}');
     }
 
-    final users = (jsonDecode(response.body) as List<dynamic>)
-        .map((item) => UserModel.fromJson(item as Map<String, dynamic>))
-        .toList();
-
-    final user = users.cast<UserModel?>().firstWhere(
-      (item) => item?.username == username && item?.password == password,
-      orElse: () => null,
+    return LoginResponseModel.fromJson(
+      jsonDecode(response.body) as Map<String, dynamic>,
+      username: username,
     );
-
-    if (user == null) {
-      throw Exception('Usuario ou senha invalidos');
-    }
-
-    return LoginResponseModel.fromUser(user);
   }
 
   Uri _uri(String path) => _baseUrl.replace(path: path);
