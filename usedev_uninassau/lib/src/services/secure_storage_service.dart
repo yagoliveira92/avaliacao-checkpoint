@@ -1,4 +1,5 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:usedev_uninassau/src/models/auth_session_model.dart';
 import 'package:usedev_uninassau/src/models/login_response_model.dart';
 
 class SecureStorageService {
@@ -30,7 +31,7 @@ class SecureStorageService {
     return _storage.read(key: _tokenKey);
   }
 
-  Future<AuthSession?> buscarSessaoValida() async {
+  Future<AuthSessionModel?> buscarSessaoValida() async {
     final token = await _storage.read(key: _tokenKey);
     final username = await _storage.read(key: _usernameKey);
     final email = await _storage.read(key: _emailKey);
@@ -45,7 +46,7 @@ class SecureStorageService {
       return null;
     }
 
-    return AuthSession(
+    return AuthSessionModel(
       token: token,
       username: username,
       email: email ?? '',
@@ -61,18 +62,4 @@ class SecureStorageService {
       _storage.delete(key: _expiresAtKey),
     ]);
   }
-}
-
-class AuthSession {
-  const AuthSession({
-    required this.token,
-    required this.username,
-    required this.email,
-    required this.expiresAt,
-  });
-
-  final String token;
-  final String username;
-  final String email;
-  final DateTime expiresAt;
 }
