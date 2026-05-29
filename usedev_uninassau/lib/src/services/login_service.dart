@@ -19,33 +19,30 @@ class LoginService {
     required String username,
     required String password,
   }) async {
+    late final http.Response response;
+
     try {
-      final response = await http.post(
+      response = await http.post(
         Uri.parse(_loginUrl),
         headers: {'Content-Type': 'application/json'},
-        body: json.encode({
-          'username': username,
-          'password': password,
-        }),
+        body: json.encode({'username': username, 'password': password}),
       );
-
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body) as Map<String, dynamic>;
-        final auth = AuthResponseModel.fromJson(data);
-        await _secureStorage.saveToken(auth.token);
-        return auth;
-      }
-
-      if (response.statusCode == 400) {
-        throw Exception('Usuário ou senha inválidos.');
-      }
-
-      throw Exception('Falha no login. Tente novamente mais tarde.');
     } on Exception {
-      rethrow;
-    } catch (_) {
       throw Exception('Falha na conexão. Verifique sua internet.');
     }
+
+    if (response.statusCode == 200 || response.statusCode == 201) {
+      final data = json.decode(response.body) as Map<String, dynamic>;
+      final auth = AuthResponseModel.fromJson(data);
+      await _secureStorage.saveToken(auth.token);
+      return auth;
+    }
+
+    if (response.statusCode == 400 || response.statusCode == 401) {
+      throw Exception('Usuário ou senha inválidos.');
+    }
+
+    throw Exception('Falha no login. Tente novamente mais tarde.');
   }
 
   Future<String?> getToken() => _secureStorage.getToken();

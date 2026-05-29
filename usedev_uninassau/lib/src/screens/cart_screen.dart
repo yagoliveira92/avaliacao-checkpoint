@@ -17,21 +17,19 @@ class CartScreen extends StatelessWidget {
 
     if (!isLoggedIn) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Faça login para finalizar sua compra.'),
-        ),
+        const SnackBar(content: Text('Faça login para finalizar sua compra.')),
       );
 
       await Navigator.push<void>(
         context,
-        MaterialPageRoute<void>(
-          builder: (context) => const LoginScreen(),
-        ),
+        MaterialPageRoute<void>(builder: (context) => const LoginScreen()),
       );
 
       if (!context.mounted) return;
 
       isLoggedIn = await LoginService().isLoggedIn();
+      if (!context.mounted) return;
+
       if (isLoggedIn) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -49,9 +47,7 @@ class CartScreen extends StatelessWidget {
 
     CartService().clear();
     navigator.pushAndRemoveUntil<void>(
-      MaterialPageRoute<void>(
-        builder: (context) => const InitialScreen(),
-      ),
+      MaterialPageRoute<void>(builder: (context) => const InitialScreen()),
       (route) => false,
     );
 
@@ -125,9 +121,7 @@ class CartScreen extends StatelessWidget {
                 child: ListView.builder(
                   itemCount: cartService.items.length,
                   itemBuilder: (context, index) {
-                    return CartItemCardWidget(
-                      item: cartService.items[index],
-                    );
+                    return CartItemCardWidget(item: cartService.items[index]);
                   },
                 ),
               ),
