@@ -167,20 +167,20 @@ class LoginScreenState extends State<LoginScreen> {
 
       await _storageService.salvarSessao(login);
 
-      if (!mounted) return;
+      if (!context.mounted) return;
 
       messenger.showSnackBar(
         SnackBar(content: Text('Login realizado: ${login.username}')),
       );
       navigator.pop(true);
     } catch (_) {
-      if (!mounted) return;
+      if (!context.mounted) return;
 
       messenger.showSnackBar(
         const SnackBar(content: Text('Usuario ou senha invalidos.')),
       );
     } finally {
-      if (mounted) {
+      if (context.mounted) {
         setState(() => _carregando = false);
       }
     }

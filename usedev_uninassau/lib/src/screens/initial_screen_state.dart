@@ -107,7 +107,7 @@ class InitialScreenState extends State<InitialScreen> {
   Future<void> _carregarSessao() async {
     final sessao = await _storageService.buscarSessaoValida();
 
-    if (!mounted) return;
+    if (!context.mounted) return;
 
     setState(() => _sessao = sessao);
   }
@@ -118,6 +118,8 @@ class InitialScreenState extends State<InitialScreen> {
         context,
         MaterialPageRoute<bool>(builder: (context) => const LoginScreen()),
       );
+
+      if (!context.mounted) return;
 
       if (fezLogin == true) {
         await _carregarSessao();
@@ -161,7 +163,7 @@ class InitialScreenState extends State<InitialScreen> {
 
                   await _storageService.removerSessao();
 
-                  if (!mounted) return;
+                  if (!context.mounted) return;
 
                   setState(() => _sessao = null);
                   navigator.pop();
