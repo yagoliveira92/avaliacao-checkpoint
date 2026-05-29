@@ -2,7 +2,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:usedev_uninassau/src/models/login_response_model.dart';
 
 class SecureStorageService {
-  const SecureStorageService({FlutterSecureStorage? storage})
+  SecureStorageService({FlutterSecureStorage? storage})
     : _storage = storage ?? const FlutterSecureStorage();
 
   static const _tokenKey = 'auth_token';

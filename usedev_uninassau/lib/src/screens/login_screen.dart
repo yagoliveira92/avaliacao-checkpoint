@@ -12,7 +12,7 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _apiService = ApiService();
-  final _storageService = const SecureStorageService();
+  final _storageService = SecureStorageService();
   final _usernameController = TextEditingController(text: 'johnd');
   final _passwordController = TextEditingController(text: 'm38rmF\$');
   final _formKey = GlobalKey<FormState>();
