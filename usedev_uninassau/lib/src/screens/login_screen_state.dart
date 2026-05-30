@@ -166,6 +166,11 @@ class LoginScreenState extends State<LoginScreen> {
       );
 
       await _storageService.salvarSessao(login);
+      final sessao = await _storageService.buscarSessaoValida();
+
+      if (sessao == null) {
+        throw Exception('Sessao nao foi salva corretamente.');
+      }
 
       if (!context.mounted) return;
 
@@ -173,16 +178,30 @@ class LoginScreenState extends State<LoginScreen> {
         SnackBar(content: Text('Login realizado: ${login.username}')),
       );
       navigator.pop(true);
-    } catch (_) {
+    } catch (error) {
       if (!context.mounted) return;
 
       messenger.showSnackBar(
-        const SnackBar(content: Text('Usuario ou senha invalidos.')),
+        SnackBar(content: Text(_mensagemErroLogin(error))),
       );
     } finally {
       if (context.mounted) {
         setState(() => _carregando = false);
       }
     }
+  }
+
+  String _mensagemErroLogin(Object error) {
+    final message = error.toString().toLowerCase();
+
+    if (message.contains('login invalido')) {
+      return 'Usuario ou senha invalidos.';
+    }
+
+    if (message.contains('salvar a sessao')) {
+      return 'Login feito, mas nao foi possivel salvar a sessao.';
+    }
+
+    return 'Nao foi possivel fazer login. Tente novamente.';
   }
 }

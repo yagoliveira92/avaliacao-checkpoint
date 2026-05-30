@@ -4,8 +4,10 @@ import 'package:usedev_uninassau/src/models/auth_session_model.dart';
 import 'package:usedev_uninassau/src/models/product_model.dart';
 import 'package:usedev_uninassau/src/screens/initial_screen.dart';
 import 'package:usedev_uninassau/src/screens/login_screen.dart';
+import 'package:usedev_uninassau/src/screens/product_details_screen.dart';
 import 'package:usedev_uninassau/src/services/api_service.dart';
 import 'package:usedev_uninassau/src/services/secure_storage_service.dart';
+import 'package:usedev_uninassau/src/widgets/cart_button_widget.dart';
 import 'package:usedev_uninassau/src/widgets/hero_section_widget.dart';
 import 'package:usedev_uninassau/src/widgets/product_card_widget.dart';
 import 'package:usedev_uninassau/src/widgets/subscription_section_widget.dart';
@@ -15,6 +17,7 @@ class InitialScreenState extends State<InitialScreen> {
   final SecureStorageService _storageService = SecureStorageService();
   late final Future<List<ProductModel>> _produtosFuture;
   AuthSessionModel? _sessao;
+  bool _carregandoSessao = true;
 
   @override
   void initState() {
@@ -32,14 +35,22 @@ class InitialScreenState extends State<InitialScreen> {
         centerTitle: true,
         actions: [
           IconButton(
-            onPressed: _abrirAreaUsuario,
-            icon: Icon(
-              _sessao == null ? Icons.person_outline : Icons.account_circle,
-              size: 40,
-            ),
+            onPressed: _carregandoSessao ? null : _abrirAreaUsuario,
+            icon: _carregandoSessao
+                ? const SizedBox(
+                    height: 28,
+                    width: 28,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Icon(
+                    _sessao == null
+                        ? Icons.person_outline
+                        : Icons.account_circle,
+                    size: 40,
+                  ),
           ),
           SizedBox(width: 10),
-          Icon(Icons.shopping_cart_outlined, size: 40),
+          CartButtonWidget(),
           SizedBox(width: 25),
         ],
       ),
@@ -92,6 +103,7 @@ class InitialScreenState extends State<InitialScreen> {
                       nome: produto.nome,
                       url: produto.url,
                       preco: produto.precoFormatado,
+                      onOpenDetails: () => _abrirDetalhesProduto(produto),
                     );
                   },
                 );
@@ -104,12 +116,33 @@ class InitialScreenState extends State<InitialScreen> {
     );
   }
 
+  Future<void> _abrirDetalhesProduto(ProductModel produto) async {
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) => ProductDetailsScreen(product: produto),
+      ),
+    );
+  }
+
   Future<void> _carregarSessao() async {
-    final sessao = await _storageService.buscarSessaoValida();
+    try {
+      final sessao = await _storageService.buscarSessaoValida();
 
-    if (!context.mounted) return;
+      if (!mounted) return;
 
-    setState(() => _sessao = sessao);
+      setState(() => _sessao = sessao);
+    } catch (_) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Nao foi possivel carregar a sessao.')),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _carregandoSessao = false);
+      }
+    }
   }
 
   Future<void> _abrirAreaUsuario() async {

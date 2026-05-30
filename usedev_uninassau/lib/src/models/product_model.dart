@@ -4,12 +4,14 @@ class ProductModel {
     required this.nome,
     required this.url,
     required this.preco,
+    required this.descricao,
   });
 
   final int id;
   final String nome;
   final String url;
   final double preco;
+  final String descricao;
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {
     return ProductModel(
@@ -17,6 +19,7 @@ class ProductModel {
       nome: (json['title'] ?? json['nome'] ?? json['name'] ?? '').toString(),
       url: (json['thumbnail'] ?? json['image'] ?? json['url'] ?? '').toString(),
       preco: _asDouble(json['price'] ?? json['preco']),
+      descricao: (json['description'] ?? json['descricao'] ?? '').toString(),
     );
   }
 
