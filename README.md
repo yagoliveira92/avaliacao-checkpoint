@@ -1,60 +1,116 @@
-# Avaliação de Checkpoints 🚀
+# Checkpoint - App de Lembretes
 
-Bem-vindo ao repositório de entrega e avaliação dos seus Checkpoint! Este repositório utiliza uma automação com **Gemini** para analisar seu código e seus commits, agilizando o feedback do seu trabalho.
+Aplicativo mobile de lembretes desenvolvido para o Checkpoint, contendo:
 
-Siga atentamente as instruções abaixo para realizar a entrega do seu app.
+- Aplicativo mobile em React Native com Expo
+- Back-end em Node.js + Express
+- Banco de dados SQLite
+- Sistema de autenticação com cadastro e login
+- CRUD completo de lembretes
+- Estrutura organizada e código comentado
 
-## 📝 Instruções de Entrega
+## Estrutura do projeto
 
-### 1. Fork do Repositório
-Primeiro, crie uma cópia deste repositório para a sua conta do Github.
-- Clique no botão **Fork** no canto superior direito desta página.
-- Selecione sua conta pessoal como destino.
-
-### 2. Clone o Repositório
-Baixe o seu fork para a sua máquina local para começar a trabalhar.
-```bash
-git clone https://github.com/SEU_USUARIO/NOME_DO_REPOSITORIO.git
-cd NOME_DO_REPOSITORIO
+```text
+checkpoint/
+├── backend/       # API, autenticação, CRUD e banco SQLite
+└── mobile/        # Aplicativo React Native/Expo
 ```
 
-### 3. Desenvolvimento do App
-Crie seu aplicativo dentro deste diretório. Sinta-se à vontade para usar as ferramentas e estruturas aprendidas em aula.
+## Como executar o back-end
 
-**Dicas importantes:**
-- Mantenha a estrutura de pastas organizada.
-- O código deve ser limpo e legível.
+```bash
+cd backend
+npm install
+npm run dev
+```
 
-### 4. Commits
-A avaliação também levará em conta a qualidade dos seus commits. Tente fazer commits pequenos e com mensagens descritivas.
+A API será executada em:
 
-Exemplos de boas mensagens:
-- `feat: adiciona tela de login`
-- `fix: corrige erro na validação do formulário`
-- `docs: atualiza documentação do projeto`
+```text
+http://localhost:3333
+```
 
-Para commitar e enviar suas alterações:
+## Como executar o app mobile
+
+Em outro terminal:
+
+```bash
+cd mobile
+npm install
+npm start
+```
+
+Depois, abra pelo Expo Go ou emulador.
+
+> Observação: no arquivo `mobile/src/services/api.js`, ajuste o IP da API se for testar no celular físico. Em celular físico, normalmente não funciona usar `localhost`; use o IP do computador na mesma rede Wi-Fi.
+
+## Funcionalidades
+
+### Usuário
+
+- Cadastro de usuário
+- Login de usuário
+- Autenticação via token JWT
+
+### Lembretes
+
+- Criar lembrete
+- Listar lembretes
+- Atualizar lembrete
+- Excluir lembrete
+- Marcar lembrete como concluído
+
+## Rotas principais da API
+
+### Autenticação
+
+```http
+POST /auth/register
+POST /auth/login
+```
+
+### Lembretes
+
+```http
+GET /reminders
+POST /reminders
+PUT /reminders/:id
+DELETE /reminders/:id
+```
+
+As rotas de lembretes exigem autenticação com token.
+
+## Exemplos de commits recomendados
+
 ```bash
 git add .
-git commit -m "feat: descrição do que foi feito"
-git push origin main
+git commit -m "feat: cria estrutura inicial do projeto"
+
+git add .
+git commit -m "feat: implementa autenticação de usuários"
+
+git add .
+git commit -m "feat: adiciona CRUD de lembretes"
+
+git add .
+git commit -m "feat: cria telas do aplicativo mobile"
+
+git add .
+git commit -m "docs: adiciona instruções de execução no README"
 ```
 
-### 5. Abrindo o Pull Request (PR)
-Quando finalizar o desenvolvimento:
-1. Vá até a página do seu repositório no GitHub.
-2. Clique na aba **Pull Requests**.
-3. Clique no botão **New Pull Request**.
-4. Certifique-se de que a comparação é entre o seu fork (`head repository`) e este repositório original (`base repository`).
-5. Dê o nome do PR baseado na sua turma, seguindo o modelo: Checkpoint 01 - <CURSO><TURMA>. Ex.: (Checkpoint 01 -  ADS C)
-6. Coloque no corpo a Matrícula e o nome de cada integrante do grupo (Ex.? 160101999 - Adamastor Ostrogésio da Silva) e clique em **Create Pull Request**.
+## Sugestão para o corpo do Pull Request
 
-## 🤖 Avaliação Automática
-Assim que você abrir o PR, um fluxo de trabalho (Workflow) será acionado. O **Gemini** analisará:
-- A qualidade e estrutura do código do seu app.
-- O histórico e as mensagens dos seus commits.
+```text
+Matrícula - Nome Completo
 
-Fique atento aos comentários que o bot fará no seu PR!
+16034905 - Guilherme Teixeira de Moura Santos
+16034711 - João Marcos Sandes de Argôlo 
+16031241 - José Valter De Melo Neto
 
----
-Boa sorte e bom código! 👨‍💻👩‍💻
+Projeto: App de Lembretes
+
+Descrição:
+Aplicativo mobile com back-end, autenticação, banco de dados SQLite e CRUD completo de lembretes.
+```

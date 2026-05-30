@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Checkpoint Lembretes",
+    "slug": "checkpoint-lembretes",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": ["**/*"]
+  }
+}
