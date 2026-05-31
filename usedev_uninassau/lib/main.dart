@@ -6,10 +6,13 @@ import 'package:usedev_uninassau/src/screens/initial_screen.dart';
 import 'package:usedev_uninassau/src/services/auth_service.dart';
 import 'package:usedev_uninassau/src/widgets/auth_scope.dart';
 import 'package:usedev_uninassau/src/widgets/cart_scope.dart';
+import 'package:usedev_uninassau/src/screens/initial_screen.dart';
+
 
 void main() {
   runApp(const MyApp());
 }
+
 
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
@@ -148,6 +151,17 @@ class _MyAppState extends State<MyApp> {
           home: _buildHome(),
         ),
       ),
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'UseDev',
+      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
+      home: InitialScreen(),
+
     );
   }
 }
